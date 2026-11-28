@@ -23,3 +23,10 @@ class Square:
     @property
     def name(self) -> str:
         return FILES[self.file] + RANKS[self.rank]
+
+    def offset(self, file_delta: int, rank_delta: int) -> "Square | None":
+        file = self.file + file_delta
+        rank = self.rank + rank_delta
+        if 0 <= file <= 7 and 0 <= rank <= 7:
+            return Square(file, rank)
+        return None
