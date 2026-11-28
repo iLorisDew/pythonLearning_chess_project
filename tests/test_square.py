@@ -22,3 +22,13 @@ def test_invalid_name_is_rejected(name: str) -> None:
 def test_square_off_the_board_is_rejected() -> None:
     with pytest.raises(ValueError):
         Square(8, 0)
+
+
+def test_offset_inside_the_board() -> None:
+    assert Square.from_name("e4").offset(1, 2) == Square.from_name("f6")
+    assert Square.from_name("e4").offset(-4, -3) == Square.from_name("a1")
+
+
+def test_offset_off_the_board_gives_none() -> None:
+    assert Square.from_name("h8").offset(1, 0) is None
+    assert Square.from_name("a1").offset(0, -1) is None

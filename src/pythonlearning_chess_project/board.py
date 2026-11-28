@@ -1,5 +1,7 @@
 from pythonlearning_chess_project.pieces import Color, Piece
 from pythonlearning_chess_project.square import Square
+import itertools
+from collections.abc import Iterator
 from typing import Self
 
 STARTING_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
@@ -21,9 +23,13 @@ class Board:
     def set_piece(self, square: Square, piece: Piece | None) -> None:
         self._grid[square.rank][square.file] = piece
 
+    def pieces(self, color: Color) -> Iterator[tuple[Square, Piece]]:
+        for rank, file in itertools.product(range(8), repeat=2):
+            piece = self._grid[rank][file]
+            if piece is not None and piece.color is color:
+                yield Square(file, rank), piece
 
-
-    @classmethod 
+    @classmethod
     def from_fen(cls, fen: str) -> Self:
         fields = fen.split()
         if len(fields) != 6:
@@ -81,11 +87,3 @@ class Board:
             str(self.fullmove_number),
         ]
         return " ".join(fields)
-
-
-
-
-        
-    
-
-

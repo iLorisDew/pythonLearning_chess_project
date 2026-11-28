@@ -44,12 +44,15 @@ def test_from_fen_reads_game_state() -> None:
     assert board.halfmove_clock == 0
     assert board.fullmove_number == 1
 
+
 def test_empty_board_to_fen() -> None:
     assert Board().to_fen() == "8/8/8/8/8/8/8/8 w - - 0 1"
+
 
 @pytest.mark.parametrize("fen", REFERENCE_FENS)
 def test_fen_round_trip(fen: str) -> None:
     assert Board.from_fen(fen).to_fen() == fen
+
 
 @pytest.mark.parametrize(
     "fen",
@@ -65,3 +68,11 @@ def test_fen_round_trip(fen: str) -> None:
 def test_invalid_fen_is_rejected(fen: str) -> None:
     with pytest.raises(ValueError):
         Board.from_fen(fen)
+
+
+def test_pieces_lists_one_color() -> None:
+    board = Board.from_fen(STARTING_FEN)
+    white = list(board.pieces(Color.WHITE))
+    assert len(white) == 16
+    assert (Square.from_name("e1"), Piece(Color.WHITE, PieceType.KING)) in white
+    assert all(piece.color is Color.WHITE for _, piece in white)
